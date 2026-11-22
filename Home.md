@@ -1,106 +1,119 @@
 
-# 🌐 GOREL NETWORK LAB
-### Infraestructura de Servicios de Red en Linux
+# GOREL NETWORK LAB
+### Implementación de Servicios de Red en CentOS Stream 10
 
-**EXAMEN PRÁCTICO DE INTERCICLO | MODALIDAD EN PAREJAS**
+**Examen Práctico de Interciclo — Sistemas Operativos**
 
-👨‍💻 **Integrantes:** Anthony Gonzalez y Jorge Orellana
-
----
-
-## 🚀 Bienvenidos a GOREL NETWORK LAB
-
-GOREL NETWORK LAB es un laboratorio de infraestructura de red desarrollado sobre **CentOS Stream 10**, utilizando Oracle VirtualBox.
-
-Nuestro objetivo fue implementar, integrar y asegurar tres servicios fundamentales de Linux: **DNS, Apache HTTPD y SSH**, incluyendo la transferencia segura de archivos mediante SCP.
-
-Durante la práctica comprobamos su funcionamiento desde Windows y aplicamos medidas de seguridad con SELinux y firewalld.
+**Modalidad:** En parejas  
+**Integrantes:** Anthony Gonzalez y Jorge Orellana
 
 ---
 
-## 🧩 Servicios implementados
+## Presentación del proyecto
 
-| Servicio | Tecnología | Función |
-|---|---|---|
-| 🌐 DNS | BIND | Resolución de nombres |
-| 💻 Web | Apache HTTPD | Página web personalizada |
-| 🔐 Acceso remoto | OpenSSH | Administración por puerto 2222 |
-| 📁 Transferencia | SCP | Subida y descarga de archivos |
-| 🛡️ Seguridad | SELinux + firewalld | Protección de servicios |
+GOREL NETWORK LAB es un proyecto práctico orientado a la implementación y administración de servicios de red en un entorno Linux virtualizado.
+
+Se configuró un servidor CentOS para proporcionar resolución de nombres mediante DNS, alojamiento de páginas web con Apache HTTPD y acceso remoto seguro a través de SSH. También se implementó la transferencia bidireccional de archivos mediante SCP.
+
+El proyecto integra estos servicios en una misma infraestructura y documenta su configuración, funcionamiento y medidas de seguridad.
 
 ---
 
-## 🖥️ Arquitectura del laboratorio
+## Objetivo general
 
-**Cliente Windows → DNS → Servidor CentOS**
+Implementar y verificar una infraestructura de servicios de red en CentOS Stream 10, integrando DNS, HTTPD y SSH, mediante configuraciones seguras y pruebas de conectividad desde una máquina cliente Windows.
 
-| Parámetro | Configuración |
+## Entorno de trabajo
+
+| Elemento | Configuración |
 |---|---|
 | Sistema operativo | CentOS Stream 10 |
-| Virtualización | Oracle VirtualBox |
+| Plataforma de virtualización | Oracle VirtualBox |
 | Hostname | `gorel-node` |
 | Usuario | `gorel-edu` |
-| Dominio | `gorel.lab` |
-| IP del servidor | `192.168.56.101` |
-| Cliente | Windows |
-| Puerto SSH | `2222/TCP` |
-
-### 🔗 Nombres de nuestros servicios
-
-- 🌐 DNS: `ns1.gorel.lab`
-- 💻 Web: `web.gorel.lab`
-- 🔐 SSH: `ssh.gorel.lab`
-
-Todos los servicios están integrados en el servidor Linux.
+| Dominio configurado | `gorel.lab` |
+| Dirección IP del servidor | `192.168.56.101` |
+| Sistema cliente | Windows |
+| Puerto SSH personalizado | `2222/TCP` |
 
 ---
 
-## 📚 Explora nuestra documentación
+## Servicios implementados
 
-Cada apartado contiene arquitectura, configuración, seguridad, pruebas y solución de errores.
+| Servicio | Herramienta | Descripción |
+|---|---|---|
+| DNS | BIND | Resolución de nombres de dominio |
+| HTTP | Apache HTTPD | Alojamiento de una página web personalizada |
+| SSH | OpenSSH | Administración remota segura |
+| SCP | OpenSSH | Transferencia de archivos entre Windows y CentOS |
+| Seguridad | SELinux y firewalld | Control de acceso a servicios y puertos |
 
-### 🖥️ [00 — Entorno Base](00-Entorno-Base)
+### Organización de la infraestructura
 
-Configuración inicial de CentOS, hostname, conectividad, direccionamiento IP y respaldos.
+El servidor CentOS administra los servicios de red utilizando el dominio interno `gorel.lab`.
 
-### 🌐 [01 — Servidor DNS](01-DNS)
+Los nombres configurados son:
 
-Implementación de BIND, configuración de la zona `gorel.lab` y resolución desde Windows.
+- `ns1.gorel.lab`: servidor DNS.
+- `web.gorel.lab`: acceso al servidor Apache.
+- `ssh.gorel.lab`: conexión remota y transferencia de archivos.
 
-### 💻 [02 — Servidor Web HTTPD](02-HTTPD)
-
-Instalación de Apache, página web personalizada y acceso mediante `web.gorel.lab`.
-
-### 🔐 [03 — Acceso SSH y SCP](03-SSH-SCP)
-
-Configuración del puerto 2222, acceso remoto, seguridad y transferencia bidireccional de archivos.
-
----
-
-## ✅ Resultados obtenidos
-
-- ✅ Hostname personalizado y conectividad a Internet.
-- ✅ Prueba de 10 paquetes ping exitosa.
-- ✅ Servidor DNS funcional desde Windows.
-- ✅ Página web GOREL NETWORK LAB accesible por dominio.
-- ✅ Conexión SSH mediante el puerto 2222.
-- ✅ Transferencia SCP desde Windows hacia CentOS.
-- ✅ Transferencia SCP desde CentOS hacia Windows.
-- ✅ SELinux activo en modo Enforcing.
-- ✅ Firewall configurado para los servicios necesarios.
-- ✅ Respaldos de los archivos modificados.
+Todos los registros corresponden a la dirección IP `192.168.56.101` del servidor documentado.
 
 ---
 
-## 🎯 Conclusión
+## Documentación técnica
 
-La práctica permitió integrar servicios de red en un entorno Linux y comprobar su funcionamiento desde Windows.
+La Wiki está organizada en cuatro apartados. Cada uno presenta los requisitos, procedimientos, medidas de seguridad y pruebas de funcionamiento realizadas.
 
-La implementación de DNS, HTTPD, SSH y SCP, junto con SELinux y firewalld, permitió desarrollar una infraestructura funcional con controles de seguridad y respaldos de configuración.
+### [00. Entorno Base](00-Entorno-Base)
+
+Configuración inicial del servidor, identificación del sistema, direccionamiento IP, conectividad y gestión de respaldos.
+
+### [01. Servidor DNS](01-DNS)
+
+Instalación y configuración de BIND, creación de la zona directa `gorel.lab` y validación de la resolución de nombres desde Windows.
+
+### [02. Servidor HTTPD](02-HTTPD)
+
+Implementación del servidor Apache, configuración de una página web personalizada y comprobación del acceso mediante el dominio.
+
+### [03. Acceso Remoto SSH y SCP](03-SSH-SCP)
+
+Configuración de SSH en el puerto 2222, aplicación de medidas de seguridad y transferencia bidireccional de archivos.
 
 ---
 
-### 💻 GOREL NETWORK LAB
-**Anthony Gonzalez | Jorge Orellana**
+## Resultados de la implementación
 
-*Conectividad, infraestructura y seguridad en un solo laboratorio.*
+Durante la práctica se verificaron los siguientes aspectos:
+
+1. Identificación del servidor mediante un hostname personalizado.
+2. Conectividad a Internet mediante una prueba de 10 paquetes ICMP.
+3. Resolución del dominio `gorel.lab` desde Windows.
+4. Acceso a la página web utilizando `web.gorel.lab`.
+5. Conexión remota SSH mediante el puerto personalizado 2222.
+6. Transferencia de archivos desde Windows hacia CentOS.
+7. Transferencia de archivos desde CentOS hacia Windows.
+8. Funcionamiento de SELinux en modo `Enforcing`.
+9. Configuración de reglas específicas mediante firewalld.
+10. Creación de respaldos de los archivos de configuración modificados.
+
+Las evidencias y los procedimientos correspondientes se presentan en las páginas técnicas de esta Wiki.
+
+---
+
+## Conclusión
+
+La implementación permitió integrar servicios DNS, HTTPD y SSH en un entorno CentOS, comprobando su funcionamiento desde una máquina cliente Windows.
+
+La aplicación de reglas de firewall, políticas SELinux y respaldos de configuración contribuyó a mantener una infraestructura organizada y con controles de seguridad.
+
+Este laboratorio permitió aplicar conocimientos de administración de sistemas Linux, configuración de servicios de red y resolución de problemas durante el despliegue.
+
+---
+
+**GOREL NETWORK LAB**  
+Anthony Gonzalez — Jorge Orellana  
+Examen Práctico de Interciclo
+
